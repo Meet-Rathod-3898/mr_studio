@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #14243A;
+  --color-navy-deep: #0F1C2E;
+  --color-surface: #1D3352;
+  --color-surface-elevated: #233D61;
+  --color-amber: #F2A64A;
+  --color-amber-hover: #FFB75E;
+  --color-cream: #F7F5EF;
+  --color-muted: #B8C4D4;
+
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #14243A;
+    color: #F7F5EF;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #14243A;
+    color: #F7F5EF;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.028em;
+  }
+
+  ::selection {
+    background-color: #F2A64A;
+    color: #14243A;
+  }
+}
+
+/* Infinite smooth marquee strip */
+@keyframes mr-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mr-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-shell:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Subtle architectural dot texture & ambient sheen */
+.surface-sheen {
+  background-image:
+    radial-gradient(rgba(247, 245, 239, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 18% 0%, rgba(242, 166, 74, 0.09), transparent 46%),
+    radial-gradient(circle at 86% 18%, rgba(29, 51, 82, 0.72), transparent 52%);
+  background-size: 28px 28px, 100% 100%, 100% 100%;
+  background-color: #14243A;
+}
+
+.card-depth {
+  background: linear-gradient(160deg, rgba(35, 61, 97, 0.78) 0%, rgba(29, 51, 82, 0.96) 100%);
+  box-shadow: 0 18px 45px -24px rgba(7, 14, 24, 0.75), inset 0 1px 0 rgba(247, 245, 239, 0.06);
+}
+
+.hairline {
+  border-color: rgba(247, 245, 239, 0.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
